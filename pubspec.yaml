@@ -1,0 +1,13 @@
+﻿name: parus_app
+environment:
+  sdk: ^3.5.0
+dependencies:
+  flutter:
+    sdk: flutter
+  geolocator: any
+  sensors_plus: any
+  web_socket_channel: any
+  http: any
+  path_provider: any
+flutter:
+  uses-material-design: true
