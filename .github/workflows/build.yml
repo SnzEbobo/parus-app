@@ -1,0 +1,25 @@
+name: Build PaRUS APK
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - name: Build APK
+        run: |
+          mkdir temp_app && cd temp_app
+          flutter create --org ru.parus parus_app
+          cd parus_app
+          cp ../../pubspec.yaml .
+          rm -rf lib && cp -r ../../lib .
+          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"\/><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"\/><application/' android/app/src/main/AndroidManifest.xml
+          flutter pub get
+          flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PaRUS-Android-APK
+          path: temp_app/parus_app/build/app/outputs/flutter-apk/app-release.apk
